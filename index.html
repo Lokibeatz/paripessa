@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>WICKBRO - Участие</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .logo {
+            background: #2c3e4e;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .brand {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .lang-btn.active {
+            background: #2c7da0;
+            font-weight: bold;
+        }
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .header {
+            background: #2c3e4e;
+            color: white;
+            padding: 8px 20px 24px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 24px 20px 32px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #1e2a36;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .phone-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .phone-row select {
+            width: 120px;
+            padding: 14px 8px;
+            font-size: 0.9rem;
+            border: 1px solid #cfdfed;
+            border-radius: 24px;
+            background: #fefefe;
+            font-family: inherit;
+        }
+        .phone-row input {
+            flex: 1;
+        }
+        select, input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border: 1px solid #cfdfed;
+            border-radius: 24px;
+            background: #fefefe;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+        .screenshot-section {
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .switch-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+        .switch-label {
+            font-weight: 600;
+            color: #1e2a36;
+            font-size: 0.95rem;
+        }
+        .switch-label small {
+            font-weight: normal;
+            color: #6c757d;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #2c7da0;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        .upload-area {
+            border: 2px dashed #cfdfed;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8f9fa;
+            margin: 16px 20px 20px 20px;
+        }
+        .upload-area.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .upload-area:hover:not(.disabled) {
+            border-color: #2c7da0;
+            background: #eef4fa;
+        }
+        .upload-area input {
+            display: none;
+        }
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .upload-text {
+            color: #5f7f9e;
+            font-size: 0.9rem;
+        }
+        .file-preview {
+            margin: 0 20px 20px 20px;
+            display: none;
+        }
+        .file-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 16px;
+            border: 2px solid #2c7da0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            object-fit: contain;
+        }
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #2c7da0;
+            text-align: center;
+            word-break: break-all;
+        }
+        .remove-file {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+        .btn-submit:active {
+            transform: scale(0.98);
+            background: #1f5e7a;
+        }
+        .btn-submit:disabled {
+            background: #95adbe;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            display: block;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            padding: 16px 20px 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .phone-hint, .id-hint {
+            font-size: 0.7rem;
+            color: #5f7f9e;
+            margin-top: 4px;
+            margin-left: 12px;
+        }
+        .apk-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .apk-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eef4fa;
+            padding: 12px 20px;
+            border-radius: 40px;
+            color: #2c7da0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .apk-link a:hover {
+            background: #e2eaf2;
+            text-decoration: none;
+        }
+        .required-star {
+            color: #dc3545;
+        }
+        .error-border {
+            border-color: #dc3545 !important;
+        }
+        .screenshot-content {
+            display: none;
+        }
+        .screenshot-content.active {
+            display: block;
+        }
+        .info-text {
+            font-size: 0.7rem;
+            color: #6c757d;
+            margin-top: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">
+            <div class="brand">WICKBRO</div>
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn active" data-lang="uz">UZ</button>
+            </div>
+        </div>
+        <div class="header">
+            <h1 id="headerTitle">🎮 Ishtirok</h1>
+            <p id="headerSub">Kazino, ID, telefon va Telegram yuboring</p>
+        </div>
+        <div class="content">
+            <form id="raffleForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label id="labelCasino">🎰 Kazino <span class="required-star">*</span></label>
+                    <select id="casinoSelect" required>
+                        <option id="casinoPlaceholder" value="" disabled selected>── Tanlang ──</option>
+                        <option value="BETJAM">BETJAM</option>
+                        <option value="PARIPESA">PARIPESA</option>
+                    </select>
+                    <div id="casinoHint" class="id-hint">Ishtirok etayotgan kazinoni tanlang</div>
+                </div>
+                <div class="form-group">
+                    <label id="labelId">🎮 Sizning ID <span class="required-star">*</span></label>
+                    <input type="text" id="gameId" inputmode="numeric" pattern="\d*" placeholder="ID raqam" required>
+                    <div id="idHint" class="id-hint">ID faqat raqamlardan iborat bo‘lishi kerak</div>
+                </div>
+                <div class="form-group">
+                    <label id="labelPhone">📞 Telefon raqami <span class="required-star">*</span></label>
+                    <div class="phone-row">
+                        <select id="countryCode">
+                            <option value="+7">🇷🇺 +7 (Rossiya)</option>
+                            <option value="+998">🇺🇿 +998 (O‘zbekiston)</option>
+                        </select>
+                        <input type="tel" id="phoneNumber" placeholder="90 123 45 67" required>
+                    </div>
+                    <div id="phoneHint" class="phone-hint">Kodsiz raqamni kiriting, faqat raqamlar</div>
+                </div>
+                <div class="form-group">
+                    <label id="labelTelegram">📱 Telegram @username <span class="required-star">*</span></label>
+                    <input type="text" id="telegramUser" placeholder="@username" required>
+                    <div id="telegramHint" class="phone-hint">Faqat lotin harflar, raqamlar va _ (masalan: @john_doe)</div>
+                </div>
+                
+                <div class="screenshot-section">
+                    <div class="switch-container" id="switchContainer">
+                        <div class="switch-label">
+                            📸 <span id="switchLabelText">Depozit skrinshoti</span>
+                            <small id="switchSmall">(agar mavjud bo'lsa)</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="screenshotToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div id="screenshotContent" class="screenshot-content">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">🖼️📁</div>
+                            <div class="upload-text" id="uploadText">Galeriyadan skrinshot tanlash</div>
+                            <div class="upload-text" style="font-size: 0.7rem; margin-top: 5px;">PNG, JPG, JPEG</div>
+                            <div class="info-text" id="infoText">Agar depozit skrinshoti mavjud bo'lsa, yuklang</div>
+                            <input type="file" id="screenshotFile" accept="image/jpeg,image/png,image/jpg">
+                        </div>
+                        <div id="filePreview" class="file-preview">
+                            <img id="previewImg" alt="Preview">
+                            <div id="fileName" class="file-name"></div>
+                            <button type="button" id="removeFile" class="remove-file">🗑 O'chirish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn">Arizani yuborish</button>
+            </form>
+            <div id="formMessage" class="message"></div>
+            
+            <div class="apk-link">
+                <a href="https://t.me/wickbroapk" target="_blank" rel="noopener noreferrer">
+                    <span id="apkText">📱 Yuklab olish</span>
+                </a>
+            </div>
+        </div>
+        <footer id="footerText">Maʼlumotlaringiz tashkilotchiga yuboriladi.</footer>
+    </div>
+
+    <script>
+        // ОБНОВЛЁННЫЙ ТОКЕН
+        const BOT_TOKEN = "8400316966:AAEO-3u_nWYtYsNXtY_Ihm8N-3G0bxbLPGI";
+        const CHAT_ID = "6422404236";
+        
+        const UZBEKISTAN_CODES = ['90', '91', '93', '94', '95', '97', '98', '99', '33', '50', '77'];
+        const MOSTBET_MIN = 273411062n; // не используется, оставлено для совместимости
+        const GENERIC_MIN = 1601234567n;
+        const GENERIC_MIN_LENGTH = 10;
+        const PARIPESA_MIN = 1620995000n;
+
+        let currentLang = 'uz';
+        let selectedFile = null;
+        let screenshotEnabled = false;
+
+        const translations = {
+            ru: {
+                headerTitle: "🎮 Участие",
+                headerSub: "Выберите казино, введите ID, телефон и Telegram",
+                labelCasino: "🎰 Казино",
+                casinoHint: "Выберите казино, в котором участвуете",
+                casinoPlaceholder: "── Выберите ──",
+                labelId: "🎮 Ваш ID",
+                idPlaceholder: "Введите ID (только цифры)",
+                idHintDefault: "Только цифры",
+                idHintMostbet: `ID не менее ${MOSTBET_MIN.toString()}`,
+                idHintGeneric: `ID не менее ${GENERIC_MIN.toString()} (минимум ${GENERIC_MIN_LENGTH} цифр)`,
+                idHintParipesa: `ID не менее ${PARIPESA_MIN.toString()}`,
+                labelPhone: "📞 Номер телефона",
+                phoneHint: "Введите номер без кода, только цифры",
+                labelTelegram: "📱 Telegram @username",
+                telegramHint: "Только латинские буквы, цифры и _ (например: @john_doe)",
+                switchLabelText: "Скриншот депозита",
+                switchSmall: "(если имеется)",
+                uploadText: "Выберите скриншот из галереи",
+                infoText: "Если у вас есть скриншот депозита, загрузите его",
+                submitBtn: "Отправить заявку",
+                footer: "Ваши данные будут отправлены организатору.",
+                apkText: "📱 Скачать APK",
+                removeBtnText: "🗑 Удалить",
+                countryOptions: {
+                    ru: "🇷🇺 +7 (Россия)",
+                    uz: "🇺🇿 +998 (Узбекистан)"
+                },
+                errors: {
+                    casinoRequired: "Выберите казино",
+                    idRequired: "Введите ID",
+                    idDigits: "ID должен содержать только цифры",
+                    idMostbetMin: `ID должен быть не меньше ${MOSTBET_MIN.toString()}`,
+                    idGenericMin: `ID должен быть не меньше ${GENERIC_MIN.toString()} и содержать минимум ${GENERIC_MIN_LENGTH} цифр`,
+                    idParipesaMin: `ID для PARIPESA должен быть не меньше ${PARIPESA_MIN.toString()}`,
+                    phoneRequired: "Введите номер телефона",
+                    phoneInvalidLength: "Некорректный номер. Для {country} нужно {count} цифр",
+                    phoneInvalidCode: "Неверный код оператора. Допустимые коды: 90,91,93,94,95,97,98,99,33,50,77",
+                    telegramRequired: "Введите Telegram username",
+                    telegramAtSymbol: "Telegram username должен начинаться с @",
+                    telegramInvalidChars: "Telegram username может содержать только латинские буквы, цифры и _",
+                    screenshotInvalid: "Загрузите изображение (PNG, JPG)",
+                    success: "✅ Заявка отправлена! Спасибо за участие.",
+                    serverError: "❌ Ошибка отправки"
+                }
+            },
+            uz: {
+                headerTitle: "🎮 Ishtirok",
+                headerSub: "Kazino, ID, telefon va Telegram yuboring",
+                labelCasino: "🎰 Kazino",
+                casinoHint: "Ishtirok etayotgan kazinoni tanlang",
+                casinoPlaceholder: "── Tanlang ──",
+                labelId: "🎮 Sizning ID",
+                idPlaceholder: "ID raqam",
+                idHintDefault: "Faqat raqamlar",
+                idHintMostbet: `ID ${MOSTBET_MIN.toString()} dan kam bo‘lmasligi kerak`,
+                idHintGeneric: `ID ${GENERIC_MIN.toString()} dan kam bo‘lmasligi va kamida ${GENERIC_MIN_LENGTH} raqam`,
+                idHintParipesa: `ID ${PARIPESA_MIN.toString()} dan kam bo‘lmasligi kerak`,
+                labelPhone: "📞 Telefon raqami",
+                phoneHint: "Kodsiz raqamni kiriting, faqat raqamlar",
+                labelTelegram: "📱 Telegram @username",
+                telegramHint: "Faqat lotin harflar, raqamlar va _ (masalan: @john_doe)",
+                switchLabelText: "Depozit skrinshoti",
+                switchSmall: "(agar mavjud bo'lsa)",
+                uploadText: "Galeriyadan skrinshot tanlash",
+                infoText: "Agar depozit skrinshoti mavjud bo'lsa, yuklang",
+                submitBtn: "Arizani yuborish",
+                footer: "Maʼlumotlaringiz tashkilotchiga yuboriladi.",
+                apkText: "📱 Yuklab olish",
+                removeBtnText: "🗑 O'chirish",
+                countryOptions: {
+                    ru: "🇷🇺 +7 (Rossiya)",
+                    uz: "🇺🇿 +998 (O‘zbekiston)"
+                },
+                errors: {
+                    casinoRequired: "Kazinoni tanlang",
+                    idRequired: "ID ni kiriting",
+                    idDigits: "ID faqat raqamlar",
+                    idMostbetMin: `ID ${MOSTBET_MIN.toString()} dan kam bo‘lmasligi kerak`,
+                    idGenericMin: `ID ${GENERIC_MIN.toString()} dan kam bo‘lmasligi va kamida ${GENERIC_MIN_LENGTH} raqam`,
+                    idParipesaMin: `PARIPESA uchun ID ${PARIPESA_MIN.toString()} dan kam bo‘lmasligi kerak`,
+                    phoneRequired: "Telefon raqamini kiriting",
+                    phoneInvalidLength: "Noto‘g‘ri raqam. {country} uchun {count} ta raqam kerak",
+                    phoneInvalidCode: "Noto‘g‘ri operator kodi. Ruxsat: 90,91,93,94,95,97,98,99,33,50,77",
+                    telegramRequired: "Telegram username kiriting",
+                    telegramAtSymbol: "Telegram username @ bilan boshlanishi kerak",
+                    telegramInvalidChars: "Telegram username faqat lotin harflar, raqamlar va _ dan iborat bo‘lishi kerak",
+                    screenshotInvalid: "Rasm fayl yuklang (PNG, JPG)",
+                    success: "✅ Ariza yuborildi! Ishtirokingiz uchun rahmat.",
+                    serverError: "❌ Yuborilmadi"
+                }
+            }
+        };
+
+        function validateTelegramUsername(username) {
+            const nameWithoutAt = username.startsWith('@') ? username.substring(1) : username;
+            const regex = /^[a-zA-Z0-9_]+$/;
+            return regex.test(nameWithoutAt);
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSub').textContent = t.headerSub;
+            document.getElementById('labelCasino').textContent = t.labelCasino;
+            document.getElementById('casinoHint').textContent = t.casinoHint;
+            document.getElementById('casinoPlaceholder').textContent = t.casinoPlaceholder;
+            document.getElementById('labelId').textContent = t.labelId;
+            document.getElementById('gameId').placeholder = t.idPlaceholder;
+            document.getElementById('labelPhone').textContent = t.labelPhone;
+            document.getElementById('phoneHint').textContent = t.phoneHint;
+            document.getElementById('labelTelegram').textContent = t.labelTelegram;
+            document.getElementById('telegramHint').textContent = t.telegramHint;
+            document.getElementById('switchLabelText').textContent = t.switchLabelText;
+            document.getElementById('switchSmall').textContent = t.switchSmall;
+            document.getElementById('uploadText').textContent = t.uploadText;
+            document.getElementById('infoText').textContent = t.infoText;
+            document.getElementById('submitBtn').textContent = t.submitBtn;
+            document.getElementById('footerText').textContent = t.footer;
+            document.getElementById('apkText').textContent = t.apkText;
+            document.getElementById('removeFile').textContent = t.removeBtnText;
+            const options = document.getElementById('countryCode').options;
+            options[0].text = t.countryOptions.ru;
+            options[1].text = t.countryOptions.uz;
+            updateIdHint();
+        }
+
+        function updateIdHint() {
+            const casino = document.getElementById('casinoSelect').value;
+            const t = translations[currentLang];
+            const hint = document.getElementById('idHint');
+            if (!casino) hint.textContent = t.idHintDefault;
+            else if (casino === 'MOSTBET') hint.textContent = t.idHintMostbet;
+            else if (casino === 'PARIPESA') hint.textContent = t.idHintParipesa;
+            else hint.textContent = t.idHintGeneric;
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentLang = btn.dataset.lang;
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateLanguage();
+            });
+        });
+        updateLanguage();
+        document.getElementById('casinoSelect').addEventListener('change', updateIdHint);
+
+        const countrySelect = document.getElementById('countryCode');
+        const phoneInput = document.getElementById('phoneNumber');
+        countrySelect.addEventListener('change', () => {
+            if (countrySelect.value === '+7') {
+                phoneInput.placeholder = '912 345 67 89';
+                phoneInput.maxLength = 10;
+            } else {
+                phoneInput.placeholder = '90 123 45 67';
+                phoneInput.maxLength = 9;
+            }
+        });
+        countrySelect.dispatchEvent(new Event('change'));
+
+        const screenshotToggle = document.getElementById('screenshotToggle');
+        const screenshotContent = document.getElementById('screenshotContent');
+        const uploadArea = document.getElementById('uploadArea');
+        const filePreview = document.getElementById('filePreview');
+        
+        screenshotToggle.addEventListener('change', function() {
+            screenshotEnabled = this.checked;
+            if (this.checked) {
+                screenshotContent.classList.add('active');
+            } else {
+                screenshotContent.classList.remove('active');
+                selectedFile = null;
+                fileInput.value = '';
+                filePreview.style.display = 'none';
+                uploadArea.style.display = 'block';
+            }
+        });
+
+        const fileInput = document.getElementById('screenshotFile');
+        const previewImg = document.getElementById('previewImg');
+        const fileName = document.getElementById('fileName');
+        const removeBtn = document.getElementById('removeFile');
+
+        uploadArea.addEventListener('click', () => {
+            if (screenshotEnabled) {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                if (!file.type.match('image/jpeg') && !file.type.match('image/png') && !file.type.match('image/jpg')) {
+                    showMessage(translations[currentLang].errors.screenshotInvalid, 'error');
+                    fileInput.value = '';
+                    return;
+                }
+                selectedFile = file;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    fileName.textContent = file.name.length > 40 ? file.name.substring(0, 37) + '...' : file.name;
+                    filePreview.style.display = 'block';
+                    uploadArea.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removeBtn.addEventListener('click', () => {
+            selectedFile = null;
+            fileInput.value = '';
+            filePreview.style.display = 'none';
+            uploadArea.style.display = 'block';
+        });
+
+        async function sendToTelegram(messageText, imageFile = null) {
+            if (imageFile) {
+                const formData = new FormData();
+                formData.append('chat_id', CHAT_ID);
+                formData.append('caption', messageText);
+                formData.append('parse_mode', 'HTML');
+                formData.append('photo', imageFile);
+                
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (!result.ok) throw new Error(result.description);
+                return result;
+            } else {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: messageText,
+                        parse_mode: 'HTML'
+                    })
+                });
+                const result = await response.json();
+                if (!result.ok) throw new Error(result.description);
+                return result;
+            }
+        }
+
+        function formatMessage(casino, gameId, phone, telegram, hasScreenshot) {
+            const date = new Date().toLocaleString(currentLang === 'uz' ? 'uz-UZ' : 'ru-RU');
+            const langName = currentLang === 'uz' ? "O'zbekcha" : "Русский";
+            const screenshotText = hasScreenshot ? "\n📸 <b>Depozit skrinshoti:</b> ✅ Ilova qilingan" : "\n📸 <b>Depozit skrinshoti:</b> ❌ Yuklanmagan";
+            return `🎲 <b>WICKBRO | Yangi ishtirok</b> 🎲
+━━━━━━━━━━━━━━━━━━━
+🎰 <b>Kazino:</b> ${casino}
+🆔 <b>ID:</b> <code>${gameId}</code>
+📞 <b>Telefon:</b> ${phone}
+📱 <b>Telegram:</b> ${telegram}${screenshotText}
+🌐 <b>Til:</b> ${langName}
+⏱ <b>Vaqt:</b> ${date}
+━━━━━━━━━━━━━━━━━━━
+✅ <i>Ariza qabul qilindi</i>`;
+        }
+
+        function validateUzbekPhone(phone) {
+            if (phone.length !== 9) return false;
+            const code = phone.substring(0, 2);
+            return UZBEKISTAN_CODES.includes(code);
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const t = translations[currentLang].errors;
+            
+            const casino = document.getElementById('casinoSelect').value;
+            const gameIdRaw = document.getElementById('gameId').value.trim();
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneRaw = document.getElementById('phoneNumber').value.trim();
+            let telegram = document.getElementById('telegramUser').value.trim();
+            
+            if (!casino) { showMessage(t.casinoRequired, 'error'); return; }
+            
+            const gameId = gameIdRaw.replace(/\D/g, '');
+            if (!gameId) { showMessage(t.idRequired, 'error'); return; }
+            
+            // Валидация ID в зависимости от выбранного казино
+            if (casino === 'PARIPESA') {
+                if (BigInt(gameId) < PARIPESA_MIN) {
+                    showMessage(t.idParipesaMin, 'error');
+                    return;
+                }
+            } else if (casino === 'MOSTBET') {
+                if (BigInt(gameId) < MOSTBET_MIN) {
+                    showMessage(t.idMostbetMin, 'error');
+                    return;
+                }
+            } else {
+                if (gameId.length < GENERIC_MIN_LENGTH || BigInt(gameId) < GENERIC_MIN) {
+                    showMessage(t.idGenericMin, 'error');
+                    return;
+                }
+            }
+            
+            const phoneDigits = phoneRaw.replace(/\D/g, '');
+            if (!phoneDigits) { showMessage(t.phoneRequired, 'error'); return; }
+            
+            if (countryCode === '+7') {
+                if (phoneDigits.length !== 10) {
+                    showMessage(t.phoneInvalidLength.replace('{country}', 'России').replace('{count}', '10'), 'error');
+                    return;
+                }
+            } else {
+                if (phoneDigits.length !== 9) {
+                    showMessage(t.phoneInvalidLength.replace('{country}', "Узбекистана").replace('{count}', '9'), 'error');
+                    return;
+                }
+                if (!validateUzbekPhone(phoneDigits)) {
+                    showMessage(t.phoneInvalidCode, 'error');
+                    return;
+                }
+            }
+            
+            if (!telegram) { showMessage(t.telegramRequired, 'error'); return; }
+            if (!telegram.startsWith('@')) { showMessage(t.telegramAtSymbol, 'error'); return; }
+            
+            if (!validateTelegramUsername(telegram)) {
+                showMessage(t.telegramInvalidChars, 'error');
+                document.getElementById('telegramUser').classList.add('error-border');
+                setTimeout(() => {
+                    document.getElementById('telegramUser').classList.remove('error-border');
+                }, 3000);
+                return;
+            }
+            document.getElementById('telegramUser').classList.remove('error-border');
+            
+            const fullPhone = countryCode + phoneDigits;
+            const hasScreenshot = screenshotEnabled && selectedFile !== null;
+            const message = formatMessage(casino, gameId, fullPhone, telegram, hasScreenshot);
+            
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = currentLang === 'ru' ? 'Отправка...' : 'Yuborilmoqda...';
+            
+            try {
+                if (hasScreenshot) {
+                    await sendToTelegram(message, selectedFile);
+                } else {
+                    await sendToTelegram(message);
+                }
+                showMessage(translations[currentLang].errors.success, 'success');
+                document.getElementById('raffleForm').reset();
+                selectedFile = null;
+                screenshotToggle.checked = false;
+                screenshotEnabled = false;
+                screenshotContent.classList.remove('active');
+                filePreview.style.display = 'none';
+                uploadArea.style.display = 'block';
+                countrySelect.dispatchEvent(new Event('change'));
+                updateIdHint();
+            } catch (err) {
+                console.error(err);
+                showMessage(t.serverError + ': ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+        
+        function showMessage(text, type) {
+            const msgDiv = document.getElementById('formMessage');
+            msgDiv.textContent = text;
+            msgDiv.className = `message ${type}`;
+            setTimeout(() => {
+                msgDiv.className = 'message';
+            }, 5000);
+        }
+        
+        document.getElementById('raffleForm').addEventListener('submit', submitForm);
+        
+        const telegramInput = document.getElementById('telegramUser');
+        telegramInput.addEventListener('input', function() {
+            const value = this.value;
+            if (value && value.startsWith('@')) {
+                const namePart = value.substring(1);
+                if (namePart && !/^[a-zA-Z0-9_]*$/.test(namePart)) {
+                    this.classList.add('error-border');
+                } else {
+                    this.classList.remove('error-border');
+                }
+            } else {
+                this.classList.remove('error-border');
+            }
+        });
+    </script>
+</body>
+</html>
